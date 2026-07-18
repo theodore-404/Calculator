@@ -34,6 +34,10 @@ const achievements = [
         xp: 100
     }
 ];
+const resetBtn = document.querySelector("#reset-btn");
+const resetModal = document.querySelector("#reset-modal");
+const confirmReset = document.querySelector("#confirm-reset");
+const cancelReset = document.querySelector("#cancel-reset");
 
 let justCalculated = false;
 let currentInput = "";
@@ -52,9 +56,22 @@ function updateXP() {
     document.getElementById("xp").textContent = `XP : ${xp}`;
 }
 
+function updateXPBar() {
+    const percent = xp % 100;
+    document.getElementById("xp-fill").style.width = percent + "%";
+}
+
 function updateAchievementCount() {
     document.getElementById("achievement-count").textContent =
     `${unlockedAchievements.length}/${achievements.length} Achievements`;
+}
+
+function getLevel() {
+    return Math.floor(xp/100) + 1;
+}
+
+function updateLevel() {
+    document.getElementById("level").textContent = `LV ${getLevel()}`;
 }
 
 function checkAchievement() {
@@ -65,10 +82,12 @@ function checkAchievement() {
 
     unlockedAchievements.push(achievement.id);
     xp += achievement.xp;
-    updateXP();
     saveXP();
+    updateXP();
+    updateLevel();
+    updateXPBar();
     updateAchievementCount();
-    localStorage.setItem("achievments", JSON.stringify(unlockedAchievements));
+    localStorage.setItem("achievements", JSON.stringify(unlockedAchievements));
     showAchievement(achievement);
 }
 
@@ -178,3 +197,28 @@ document.addEventListener("keydown", (event) => {
         clearDisplay();
     }
 });
+
+resetBtn.addEventListener("click", () => {
+    resetModal.classList.add("show");
+});
+
+cancelReset.addEventListener("click", () => {
+    resetModal.classList.remove("show");
+});
+
+confirmReset.addEventListener("click", () => {
+    localStorage.removeItem("xp");
+    localStorage.removeItem("achievements");
+    xp = 0;
+    unlockedAchievements = [];
+    
+    resetModal.classList.remove("show");
+});
+
+document.getElementById("achievement-popup").classList.remove("show");
+
+updateDisplay();
+updateXP();
+updateLevel();
+updateAchievementCount();
+updateXPBar();
