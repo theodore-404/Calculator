@@ -4,25 +4,72 @@ const operators = document.querySelectorAll(".operator");
 const clearBtn = document.querySelector(".clear");
 const deleteBtn = document.querySelector(".delete");
 const equalsBtn = document.querySelector(".equals");
+const achievements = [
+    {
+        id: "64",
+        value: "64",
+        title: "8-BIT MASTER",
+        description: "Power of two discovered.",
+        xp: 50
+    },
+    {
+        id: "404",
+        value: "404",
+        title: "PAGE NOT FOUND",
+        description: "Oops...",
+        xp: 40
+    },
+    {
+        id: "69",
+        value: "69",
+        title: "NICE",
+        description: "Internet approved.",
+        xp: 69
+    },
+    {
+        id: "1337",
+        value: "1337",
+        title: "ELITE HACKER",
+        description: "Leet detected.",
+        xp: 100
+    }
+];
 
 let justCalculated = false;
 let currentInput = "";
+let unlockedAchievements = JSON.parse(localStorage.getItem("achievements")) || [];
+let xp = Number(localStorage.getItem("xp")) || 0;
 
 function updateDisplay() {
     display.value = currentInput || "0";
 }
 
+function saveXP() {
+    localStorage.setItem("xp", xp);
+}
+
+function updateXP() {
+    document.getElementById("xp").textContent = `XP : ${xp}`;
+}
+
+function updateAchievementCount() {
+    document.getElementById("achievement-count").textContent =
+    `${unlockedAchievements.length}/${achievements.length} Achievements`;
+}
+
 function checkAchievement() {
-    switch(currentInput) {
-        case "69": showAchievement("Nice.");
-        break;
-        case "404": showAchievement("Achievement: Page Not Found");
-        break;
-        case "1337": showAchievement("Achievement: Elite Hacker");
-        break;
-        case "64": showAchievement("Achievement: 8-bit Master");
-        break;
-    }
+    const achievement = achievements.find(a => a.value === currentInput);
+    if(!achievement) return;
+    if(unlockedAchievements.includes(achievement.id))
+        return;
+
+    unlockedAchievements.push(achievement.id);
+    xp += achievement.xp;
+    updateXP();
+    saveXP();
+    updateAchievementCount();
+    localStorage.setItem("achievments", JSON.stringify(unlockedAchievements));
+    showAchievement(achievement);
 }
 
 function appendNumber(number) {
@@ -75,13 +122,19 @@ function calculate() {
     checkAchievement();
 }
 
-function showAchievement(title) {
-    const achievement = document.getElementById("achievement");
-    achievement.textContent = title;
-    achievement.style.opacity = 1;
+function showAchievement(achievement) {
+    const popup = document.getElementById("achievement-popup");
+    popup.innerHTML = `
+        <h3>ACHIEVEMENT</h3>
+        <p>${achievement.title}</p>
+        <small>${achievement.description}</small>
+        <br>
+        <strong>+${achievement.xp} XP</strong>
+    `;
+    popup.classList.add("show");
     setTimeout(() => {
-        achievement.style.opacity = 0;
-    }, 2500);
+        popup.classList.remove("show");
+    }, 3000);
 }
 
 numbers.forEach((button) => {
