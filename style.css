@@ -45,6 +45,19 @@ body {
     margin-bottom: 20px;
 }
 
+.xp-bar {
+    width: 100%;
+    height: 10px;
+    border: 2px solid black;
+    margin-top: 8px;
+}
+
+#xp-fill {
+    height: 100%;
+    width: 0%;
+    background: #7BD389;
+}
+
 h1 {
     text-align: center;
     font-size: 18px;
@@ -117,4 +130,33 @@ button:hover {
     text-align: center;
     margin-top: 20px;
     font-size: 10px;
+}
+
+#reset-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, .6);
+}
+
+#reset-modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 340px;
+    padding: 20px;
+    background: #FFF4B5;
+    border: 4px solid black;
+    box-shadow: 8px 8px 0 black;
+    text-align: center;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
 }
